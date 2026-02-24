@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tema Dark (padrão) */
+.theme-dark {
+  --bg-primary: #020617;
+  --bg-surface: #1E293B;
+  --text-primary: #f9f9f9;
+  --text-secondary: #9ca3af;
+  --border-color: #334155;
+}
+
+/* Tema Light */
+.theme-light {
+  --bg-primary: #f9f9f9;
+  --bg-surface: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --border-color: #e5e7eb;
+}
+
+/* Tema Gold (Metallic Gold) */
+.theme-gold {
+  --bg-primary: #D4AF37;
+  --bg-surface: #f5e7c8;
+  --text-primary: #1f2937;
+  --text-secondary: #374151;
+  --border-color: #b8860b;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-300;
+    background-image: url('/watermark.png');
+    background-repeat: repeat;
+    background-size: 200px;
+    background-position: center;
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-[var(--bg-surface)] border border-[var(--border-color)] rounded-xl p-6 transition-colors duration-300;
+    backdrop-filter: blur(4px);
+  }
+  
+  .btn-primary {
+    @apply bg-primary hover:bg-primary/90 text-white font-medium rounded-lg transition-colors;
+    @apply text-xl px-6 py-3; /* Tamanho maior */
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary hover:bg-secondary/90 text-white font-medium rounded-lg transition-colors;
+    @apply text-xl px-6 py-3;
+  }
+}
